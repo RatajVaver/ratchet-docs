@@ -135,6 +135,16 @@ function(success, error, affected)
 end)
 ```
 
+### `transaction` <Badge type="info" text="function" /> <Badge type="tip" text="Enhanced" />
+Runs a list of SQL statements as one database transaction. Either every statement takes effect, or none does.
+
+Syntax:
+```lua
+void DatabaseConnection:transaction( table statements [, function ( bool success, string error, table results, int failedIndex ) ] )
+```
+
+Statements are either simple SQL strings, or tables where SQL comes first and parameters table as second, optionally a key `expect` can be supplied with number of changes expected to validate against.
+
 ### `close` <Badge type="info" text="function" />
 Safely close a database connection when it's no longer needed.
 
